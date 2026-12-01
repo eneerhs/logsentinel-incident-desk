@@ -182,8 +182,8 @@ This command also supports intentionally sending a status update for an acknowle
 | `tests/test_database.py` | Persistence, CRUD, incident lifecycle, constraints, rollback, input safety, and full CLI subprocess tests |
 | `tests/test_fetch.py` | Reused HTTP/parser/classification tests and local-server helper |
 | `tests/test_notifications.py` | Email configuration, TLS verification, transition selection, redaction, failure preservation, and retry tests |
-| `contributions/` | Per-member identity-filled contribution drafts awaiting actual work details |
-| `contributions/Anir_N_T_Elhasairi_2309116564_eneerhs.md` | Anir's contribution draft |
+| `contributions/` | Anir's confirmed coordination/assistance record and three member drafts awaiting actual work details |
+| `contributions/Anir_N_T_Elhasairi_2309116564_eneerhs.md` | Anir's documented coordination and assisted repository preparation |
 | `contributions/Çınar_Sabancı_2409115637_cyh77.md` | Çınar's contribution draft |
 | `contributions/Asaad_Asaad_2409115584_asaadalabsi.md` | Asaad's contribution draft |
 | `contributions/Bashir_Alzoubi_2409115364_GITHUB_USERNAME_PENDING.md` | Bashir's draft requiring his real username and filename correction |
@@ -208,7 +208,7 @@ The previous confirmed group roster was Programmers with Anir N T Elhasairi (230
 
 Each member must do real work, commit it using their own GitHub account, and describe that work in their contribution file with file names and commit links. Templates do not establish participation. Bashir's filename must be corrected using his real username before submission. Do not manufacture contributions or alter commit authors to simulate participation.
 
-The Project 3 repository is https://github.com/eneerhs/logsentinel-incident-desk. It is being prepared privately for review. Invite the confirmed team, complete genuine contributions, and make it public before submission. Submit its public URL and the matching PPTX through the course assignment. The last commit before the actual deadline is what the professor grades. Confirm the current Project 3 deadline in the course system.
+The Project 3 repository is https://github.com/eneerhs/logsentinel-incident-desk. It is being prepared privately for review. Invitations were sent to cyh77 and asaadalabsi. Bashir's invitation requires his real username. Complete genuine contributions and make the repository public before submission. Blackboard's Project 3 assessment, checked on 1 December 2026, sets the deadline to **2 December 2026 at 14:20 (UTC+3, Istanbul)** and requests the GitHub URL and PowerPoint presentation from one person per group. Late submissions and new attempts after the deadline are disabled. The professor grades the last commit before the deadline.
 
 ## Limits
 
