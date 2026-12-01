@@ -2,7 +2,7 @@
 
 - Name: Bashir Alzoubi
 - Student ID: 2409115364
-- GitHub username: GITHUB_USERNAME_PENDING
+- GitHub username: bashir515
 - Project: LogSentinel Incident Desk
 - Status: Actual Project 3 work has not yet been confirmed.
 
@@ -13,3 +13,4 @@ Describe the work you personally performed or genuinely participated in. Name th
 ## Assistance and source reuse
 
 Codex prepared the initial Project 3 database implementation, CLI, tests, and documentation at Anir's request. The HTTP fetcher and offline demo are reused from the group's Project 2. This draft does not claim that this member authored those files, tested them personally, or made any commits.
+
