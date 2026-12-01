@@ -200,7 +200,7 @@ python -m unittest discover -s tests -v
 
 The implementation passed **37 tests**. They include real localhost HTTP requests and a full CLI workflow copied into an empty temporary source folder, without an existing database. Other tests cover persistence across connections, the threshold and reset rules, repeated failure deduplication, acknowledgement/recovery, a new outage, foreign keys, uniqueness, SQL injection text, control sequences, huge IDs, invalid thresholds/timeouts, missing/corrupted databases, unrelated-file and wrong-directory protection, transaction rollback after a simulated database failure, and Ctrl+C. Email tests verify configuration, certificate validation, message content, incident transitions, failure preservation, and manual retry using mocked SMTP. They do not send real email.
 
-Before the submission deadline, clone the actual final GitHub repository into an empty folder and run these tests and all documented commands there. A local package check cannot verify teammate commits or the final remote repository.
+A fresh public GitHub clone passed all 37 tests on 1 December 2026. The CLI integration test runs the core documented CRUD, check, history, and incident commands from an empty temporary folder using the cloned source. The real demo-server entry point was also exercised with separate CLI processes. Live email needs its separate SMTP configuration and inbox verification. After any further team code changes, repeat the final clone check before the deadline.
 
 ## Team contributions and GitHub
 
@@ -208,7 +208,7 @@ The previous confirmed group roster was Programmers with Anir N T Elhasairi (230
 
 Each member must do real work, commit it using their own GitHub account, and describe that work in their contribution file with file names and commit links. Templates do not establish participation. Bashir's filename must be corrected using his real username before submission. Do not manufacture contributions or alter commit authors to simulate participation.
 
-The Project 3 repository is https://github.com/eneerhs/logsentinel-incident-desk. It is being prepared privately for review. Invitations were sent to cyh77 and asaadalabsi. Bashir's invitation requires his real username. Complete genuine contributions and make the repository public before submission. Blackboard's Project 3 assessment, checked on 1 December 2026, sets the deadline to **2 December 2026 at 14:20 (UTC+3, Istanbul)** and requests the GitHub URL and PowerPoint presentation from one person per group. Late submissions and new attempts after the deadline are disabled. The professor grades the last commit before the deadline.
+The Project 3 repository is public at https://github.com/eneerhs/logsentinel-incident-desk. Public publication was approved and verified on 1 December 2026. Invitations were sent to cyh77 and asaadalabsi. Bashir's invitation requires his real username. Complete genuine contributions before submission. Blackboard's Project 3 assessment, checked on 1 December 2026, sets the deadline to **2 December 2026 at 14:20 (UTC+3, Istanbul)** and requests the GitHub URL and PowerPoint presentation from one person per group. Late submissions and new attempts after the deadline are disabled. The professor grades the last commit before the deadline.
 
 ## Limits
 
