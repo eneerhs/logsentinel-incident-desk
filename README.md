@@ -4,7 +4,7 @@ COE203 Advanced Programming with Python, Istinye University. Project 3 Database 
 
 An operations team needs a lasting record of website failures and who is investigating them. This application stores monitored websites, HTTP check history, and incidents in SQLite. Consecutive failures open an incident, an operator can acknowledge it with a note, and a successful check resolves it. Restarting the CLI preserves the baseline, failure streak, and incident state.
 
-This extends our Project 2 web monitor. `monitor.py` and `demo_server.py` are reused from that project. The database model, persistence, incident workflow, and CLI are new for Project 3. Initial implementation and tests were prepared with Codex assistance. Member authorship must be recorded through their actual work and commits.
+This extends our Project 2 web monitor. `monitor.py` and `demo_server.py` are reused from that project. The database model, persistence, incident workflow, optional email channel, and CLI are new for Project 3. Initial implementation and tests were prepared with Codex assistance. Member authorship must be recorded through their actual work and commits.
 
 ## Course concepts
 
@@ -134,7 +134,40 @@ The reused fetcher accepts HTTP(S) URLs with a host and valid port. It rejects e
 
 Names require 1 to 120 printable characters. IDs must be positive SQLite integers. The timeout must be a finite number between 0.1 and 30 seconds. Invalid arguments, missing records, duplicate URLs, missing/corrupted databases, constraint errors, and operating-system errors produce clear messages. Saved text is JSON escaped when printed to protect the terminal from control sequences.
 
-Exit codes are **0** for a successful command or usable check, **1** for a recorded unavailable check, **2** for input/database/file errors, and **130** for Ctrl+C. A content-change check returns 0 because this database application successfully recorded a usable page. This differs from the Project 2 CLI exit-code convention.
+Exit codes are **0** for a successful command or usable check, **1** for a recorded unavailable check, **2** for input/database/file/email errors, and **130** for Ctrl+C. A content-change check returns 0 because this database application successfully recorded a usable page. This differs from the Project 2 CLI exit-code convention.
+
+## Real email notification channel
+
+`check --email` sends an email when an incident opens or resolves. Repeated failures for the same active incident do not automatically send additional messages. A content change alone is recorded without opening an outage incident or sending an email.
+
+Configure these environment variables locally using your operating system's environment-variable settings or your shell. Obtain the settings from your email provider. The provider must support SMTP with implicit TLS and password or app-password authentication.
+
+| Variable | Meaning |
+|---|---|
+| `LOGSENTINEL_SMTP_HOST` | Provider's SMTP hostname |
+| `LOGSENTINEL_SMTP_PORT` | Implicit TLS port, default 465 |
+| `LOGSENTINEL_SMTP_USER` | SMTP account username |
+| `LOGSENTINEL_SMTP_PASSWORD` | Provider password or app password, kept locally |
+| `LOGSENTINEL_SMTP_FROM` | One sender email address authorized by the provider |
+| `LOGSENTINEL_SMTP_TO` | One recipient email address |
+
+Restart the terminal after changing environment variables through system settings. Never commit credentials or paste them into contribution files. `.env` files are ignored by Git but this application does not load them automatically. OAuth-only accounts and providers requiring STARTTLS on port 587 need a different configuration and are not supported by this small implementation.
+
+With valid SMTP settings, use the following command instead of a normal check in the offline demonstration.
+
+```console
+python cli.py check --id 1 --email
+```
+
+Database changes commit before email submission. If the email fails, the check and incident are retained, the CLI exits 2, and an error explains how to retry. After correcting the settings, explicitly resend the incident's current state.
+
+```console
+python cli.py incident-email --id 1
+```
+
+This command also supports intentionally sending a status update for an acknowledged or resolved incident. Missing settings are rejected before a check or email request. Certificate validation remains enabled. Email contains the service name, incident ID/state, opening time, and resolution time. It excludes the URL, operator note, and SMTP credentials.
+
+`EMAIL: accepted by SMTP server.` means the provider accepted the submission. It does not establish delivery to an inbox. A network interruption can leave delivery uncertain, and an explicit retry can produce a duplicate email. There is no background delivery queue. The automated tests use a mocked SMTP server. A live provider and inbox test still needs to be completed locally before claiming end-to-end email delivery in the presentation.
 
 ## Every repository file
 
@@ -142,11 +175,13 @@ Exit codes are **0** for a successful command or usable check, **1** for a recor
 |---|---|
 | `cli.py` | Argparse commands, database operations, safe terminal output, exit codes |
 | `database.py` | Schema, validation, `IncidentDesk`, transactions, CRUD, and incident rules |
+| `notifications.py` | Environment validation and certificate-verified SMTP email submission |
 | `monitor.py` | Reused Project 2 HTTP fetcher, HTML parsing, normalized text hashing, event classification |
 | `demo_server.py` | Reused offline server with a repeatable healthy/changed/failed/recovered sequence |
 | `tests/` | Automated tests, run using unittest discovery |
 | `tests/test_database.py` | Persistence, CRUD, incident lifecycle, constraints, rollback, input safety, and full CLI subprocess tests |
 | `tests/test_fetch.py` | Reused HTTP/parser/classification tests and local-server helper |
+| `tests/test_notifications.py` | Email configuration, TLS verification, transition selection, redaction, failure preservation, and retry tests |
 | `contributions/` | Per-member identity-filled contribution drafts awaiting actual work details |
 | `contributions/Anir_N_T_Elhasairi_2309116564_eneerhs.md` | Anir's contribution draft |
 | `contributions/Çınar_Sabancı_2409115637_cyh77.md` | Çınar's contribution draft |
@@ -163,7 +198,7 @@ Presentation and study materials belong outside this implementation repository.
 python -m unittest discover -s tests -v
 ```
 
-The initial implementation passed **29 tests**. They include real localhost HTTP requests and a full CLI workflow copied into an empty temporary source folder, without an existing database. Other tests cover persistence across connections, the threshold and reset rules, repeated failure deduplication, acknowledgement/recovery, a new outage, foreign keys, uniqueness, SQL injection text, control sequences, huge IDs, invalid thresholds/timeouts, missing/corrupted databases, an existing-file protection check, transaction rollback after a simulated database failure, and Ctrl+C.
+The implementation passed **37 tests**. They include real localhost HTTP requests and a full CLI workflow copied into an empty temporary source folder, without an existing database. Other tests cover persistence across connections, the threshold and reset rules, repeated failure deduplication, acknowledgement/recovery, a new outage, foreign keys, uniqueness, SQL injection text, control sequences, huge IDs, invalid thresholds/timeouts, missing/corrupted databases, unrelated-file and wrong-directory protection, transaction rollback after a simulated database failure, and Ctrl+C. Email tests verify configuration, certificate validation, message content, incident transitions, failure preservation, and manual retry using mocked SMTP. They do not send real email.
 
 Before the submission deadline, clone the actual final GitHub repository into an empty folder and run these tests and all documented commands there. A local package check cannot verify teammate commits or the final remote repository.
 
@@ -178,7 +213,7 @@ The Project 3 repository is https://github.com/eneerhs/logsentinel-incident-desk
 ## Limits
 
 - This is a local CLI database app for a small operations team. It has no GUI, authenticated users, or installed background scheduler. Each `check` command makes one request.
-- Incidents and their workflow are stored locally. There is no outbound email, Telegram, SMS, or push-notification channel. It does not claim the real notification stage described in the professor's P2 feedback.
+- Incidents and their workflow are stored locally. The optional email channel needs a compatible SMTP provider and local configuration. Telegram, SMS, and push notifications are outside the scope. End-to-end inbox delivery has not yet been verified.
 - The database write lock stays held during the HTTP operation to serialize incident decisions. This is suitable for this small sequential CLI. Concurrent checking of many services would require a different locking design.
 - The timeout applies to network operations, not a guaranteed total request duration. HTTPS depends on the Python installation's trusted CA certificates. The offline demo needs no internet connection.
 - History grows without automatic retention or pruning. Make backups before using it beyond a classroom demonstration. URLs are compared as entered, so alternate spellings of the same destination can be separate monitors.

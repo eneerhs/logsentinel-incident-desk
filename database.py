@@ -142,13 +142,16 @@ class IncidentDesk:
         self.monitor(monitor_id)
         return self.connection.execute("SELECT * FROM checks WHERE monitor_id = ? ORDER BY id", (monitor_id,)).fetchall()
 
-    def incidents(self):
+    def incidents(self, incident_id=None):
+        if incident_id is not None:
+            positive_id(incident_id)
         return self.connection.execute("""
             SELECT i.*, m.name,
               CASE WHEN i.closed_at IS NOT NULL THEN 'RESOLVED'
                    WHEN i.acknowledged_at IS NOT NULL THEN 'ACKNOWLEDGED' ELSE 'OPEN' END AS state
-            FROM incidents i JOIN monitors m ON m.id = i.monitor_id ORDER BY i.id
-        """).fetchall()
+            FROM incidents i JOIN monitors m ON m.id = i.monitor_id
+            WHERE (? IS NULL OR i.id = ?) ORDER BY i.id
+        """, (incident_id, incident_id)).fetchall()
 
     def acknowledge(self, incident_id, note):
         positive_id(incident_id)
@@ -184,12 +187,14 @@ class IncidentDesk:
             active = self.connection.execute("SELECT id FROM incidents WHERE monitor_id = ? AND closed_at IS NULL",
                                              (monitor_id,)).fetchone()
             result["incident_action"] = "NONE"
+            result["incident_id"] = active["id"] if active else None
             if result["available"] and active:
                 self.connection.execute("UPDATE incidents SET closed_at = ? WHERE id = ?",
                                         (result["checked_at"], active["id"]))
                 result["incident_action"] = "RESOLVED"
             elif not result["available"] and streak >= monitor["failure_threshold"] and active is None:
-                self.connection.execute("INSERT INTO incidents(monitor_id, opened_at) VALUES (?, ?)",
-                                        (monitor_id, result["checked_at"]))
+                cursor = self.connection.execute("INSERT INTO incidents(monitor_id, opened_at) VALUES (?, ?)",
+                                                 (monitor_id, result["checked_at"]))
+                result["incident_id"] = cursor.lastrowid
                 result["incident_action"] = "OPENED"
             return result

@@ -7,6 +7,7 @@ import sys
 from contextlib import closing
 
 from database import IncidentDesk, initialize
+from notifications import email_settings, send_incident_email
 
 
 def build_parser():
@@ -23,11 +24,13 @@ def build_parser():
         command.add_argument("--name", required=True)
         command.add_argument("--url", required=True)
         command.add_argument("--failures", type=int, default=2, help="Consecutive failures before incident, 1..10")
-    for action in ("monitor-delete", "history", "check"):
+    for action in ("monitor-delete", "history", "check", "incident-email"):
         command = commands.add_parser(action)
-        command.add_argument("--id", type=int, required=True, help="Monitor ID")
+        command.add_argument("--id", type=int, required=True,
+                             help="Incident ID" if action == "incident-email" else "Monitor ID")
         if action == "check":
             command.add_argument("--timeout", type=float, default=5, help="Network-operation timeout, 0.1..30 seconds")
+            command.add_argument("--email", action="store_true", help="Email incident opening/recovery using SMTP environment settings")
     command = commands.add_parser("incident-ack", help="Acknowledge an open incident and record an operator note")
     command.add_argument("--id", type=int, required=True, help="Incident ID")
     command.add_argument("--note", required=True, help="1..240 printable characters")
@@ -65,11 +68,22 @@ def main(argv=None):
             elif args.command == "incident-ack":
                 desk.acknowledge(args.id, args.note)
                 print(f"Acknowledged incident {args.id}.")
+            elif args.command == "incident-email":
+                settings = email_settings()
+                rows = desk.incidents(args.id)
+                if not rows:
+                    raise ValueError(f"Incident {args.id} does not exist")
+                send_incident_email(rows[0], settings)
+                print("EMAIL: accepted by SMTP server.")
             elif args.command == "check":
+                settings = email_settings() if args.email else None
                 result = desk.check(args.id, args.timeout)
                 detail = result["title"] if result["available"] else result["error"]
                 print(f"CHECK: {result['event']} {json.dumps(detail, ensure_ascii=True)}")
                 print(f"INCIDENT: {result['incident_action']}")
+                if args.email and result["incident_action"] in ("OPENED", "RESOLVED"):
+                    send_incident_email(desk.incidents(result["incident_id"])[0], settings)
+                    print("EMAIL: accepted by SMTP server.")
                 return 0 if result["available"] else 1
         return 0
     except sqlite3.IntegrityError:
@@ -80,7 +94,7 @@ def main(argv=None):
         print(f"error: {error}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
-        print("Stopped. An unfinished database transaction is rolled back.", file=sys.stderr)
+        print("Stopped. Any unfinished database transaction is rolled back.", file=sys.stderr)
         return 130
 
 
