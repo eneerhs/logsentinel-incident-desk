@@ -173,7 +173,7 @@ class CliTests(unittest.TestCase):
 
     def test_all_readme_commands_from_fresh_source_folder(self):
         with tempfile.TemporaryDirectory() as folder, running_server(DemoHandler) as url:
-            for filename in ("cli.py", "database.py", "monitor.py", "demo_server.py"):
+            for filename in ("cli.py", "database.py", "monitor.py", "demo_server.py", "notifications.py"):
                 shutil.copy2(ROOT / filename, Path(folder) / filename)
             self.run_cli(folder, "--help")
             self.run_cli(folder, "init")
@@ -209,7 +209,7 @@ class CliTests(unittest.TestCase):
 
     def test_parser_and_database_errors_have_no_traceback(self):
         with tempfile.TemporaryDirectory() as folder:
-            for filename in ("cli.py", "database.py", "monitor.py"):
+            for filename in ("cli.py", "database.py", "monitor.py", "notifications.py"):
                 shutil.copy2(ROOT / filename, Path(folder) / filename)
             self.run_cli(folder, "init")
             self.run_cli(folder, "init", code=2)
@@ -218,6 +218,19 @@ class CliTests(unittest.TestCase):
                               ("monitor-add", "--name", "Portal", "--url", "file:///etc/passwd"),
                               ("monitor-add", "--name", "Portal", "--url", "https://example.com", "--failures", "-1")):
                 self.run_cli(folder, *arguments, code=2)
+
+    def test_wrong_paths_leave_unrelated_files_untouched(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unrelated = Path(folder) / "important.txt"
+            unrelated.write_text("keep this", encoding="utf-8")
+            for database_path, command in ((unrelated, "init"), (unrelated, "monitor-list"),
+                                            (Path(folder), "monitor-list"),
+                                            (Path(folder) / "missing-parent" / "desk.db", "init")):
+                completed = subprocess.run([sys.executable, str(ROOT / "cli.py"), "--db", str(database_path), command],
+                                           capture_output=True, text=True, timeout=10)
+                self.assertEqual(completed.returncode, 2)
+                self.assertNotIn("Traceback", completed.stderr)
+            self.assertEqual(unrelated.read_text(encoding="utf-8"), "keep this")
 
 
 if __name__ == "__main__":
