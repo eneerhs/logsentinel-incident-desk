@@ -2,7 +2,7 @@
 
 COE203 Advanced Programming with Python, Istinye University. Project 3 Database App. Group Programmers.
 
-An operations team needs a lasting record of website failures and who is investigating them. This application stores monitored websites, HTTP check history, and incidents in SQLite. Consecutive failures open an incident, an operator can acknowledge it with a note, and a successful check resolves it. Restarting the CLI preserves the baseline, failure streak, and incident state.
+An operations team needs a lasting record of website failures and investigation acknowledgements. This application stores monitored websites, HTTP check history, and incidents in SQLite. Consecutive failures open an incident, an operator can acknowledge it with a note, and a successful check resolves it. Restarting the CLI preserves the baseline, failure streak, and incident state.
 
 This extends our Project 2 web monitor. `monitor.py` and `demo_server.py` are reused from that project. The database model, persistence, incident workflow, optional email channel, and CLI are new for Project 3. Initial implementation and tests were prepared with Codex assistance. Member authorship must be recorded through their actual work and commits.
 
