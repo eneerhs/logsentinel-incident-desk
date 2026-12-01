@@ -186,7 +186,7 @@ This command also supports intentionally sending a status update for an acknowle
 | `contributions/Anir_N_T_Elhasairi_2309116564_eneerhs.md` | Anir's documented coordination and assisted repository preparation |
 | `contributions/Çınar_Sabancı_2409115637_cyh77.md` | Çınar's contribution draft |
 | `contributions/Asaad_Asaad_2409115584_asaadalabsi.md` | Asaad's contribution draft |
-| `contributions/Bashir_Alzoubi_2409115364_GITHUB_USERNAME_PENDING.md` | Bashir's draft requiring his real username and filename correction |
+| `contributions/Bashir_Alzoubi_2409115364_bashir515.md` | Bashir's contribution draft with his confirmed identity |
 | `.gitignore` | Excludes databases and sidecars, caches, environments, secrets, generated JSON, archives, and presentations |
 | `README.md` | Installation, every file, commands, database design, business rules, tests, and limitations |
 
@@ -204,11 +204,11 @@ A fresh public GitHub clone passed all 37 tests on 1 December 2026. The CLI inte
 
 ## Team contributions and GitHub
 
-The previous confirmed group roster was Programmers with Anir N T Elhasairi (2309116564, eneerhs), Çınar Sabancı (2409115637, cyh77), Asaad Asaad (2409115584, asaadalabsi), and Bashir Alzoubi (2409115364, GitHub username pending). This Project 3 starter uses that roster pending confirmation of any changes.
+The confirmed group roster is Programmers with Anir N T Elhasairi (2309116564, eneerhs), Çınar Sabancı (2409115637, cyh77), Asaad Asaad (2409115584, asaadalabsi), and Bashir Alzoubi (2409115364, bashir515). Names, IDs, and usernames were checked against the user's supplied details, including Bashir's username confirmed on 2 December 2026.
 
-Each member must do real work, commit it using their own GitHub account, and describe that work in their contribution file with file names and commit links. Templates do not establish participation. Bashir's filename must be corrected using his real username before submission. Do not manufacture contributions or alter commit authors to simulate participation.
+Each member must do real work, commit it using their own GitHub account, and describe that work in their contribution file with file names and commit links. Templates do not establish participation. All four filenames use the confirmed student IDs and GitHub usernames. Do not manufacture contributions or alter commit authors to simulate participation.
 
-The Project 3 repository is public at https://github.com/eneerhs/logsentinel-incident-desk. Public publication was approved and verified on 1 December 2026. Invitations were sent to cyh77 and asaadalabsi. Bashir's invitation requires his real username. Complete genuine contributions before submission. Blackboard's Project 3 assessment, checked on 1 December 2026, sets the deadline to **2 December 2026 at 14:20 (UTC+3, Istanbul)** and requests the GitHub URL and PowerPoint presentation from one person per group. Late submissions and new attempts after the deadline are disabled. The professor grades the last commit before the deadline.
+The Project 3 repository is public at https://github.com/eneerhs/logsentinel-incident-desk. Public publication was approved and verified on 1 December 2026. Invitations were sent to cyh77 and asaadalabsi. The invitation to bashir515 is awaiting renewed GitHub account verification. Complete genuine contributions before submission. Blackboard's Project 3 assessment, checked on 1 December 2026, sets the deadline to **2 December 2026 at 14:20 (UTC+3, Istanbul)** and requests the GitHub URL and PowerPoint presentation from one person per group. Late submissions and new attempts after the deadline are disabled. The professor grades the last commit before the deadline.
 
 ## Limits
 
